@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For My Favorite Person ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-1: #fff5f7;
+      --bg-2: #ffe3ec;
+      --accent: #d6336c;
+      --accent-dark: #a61e4d;
+      --gold: #c9974c;
+      --text: #3b242c;
+      --muted: #6e4e58;
+      --card: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--text);
+      background: linear-gradient(160deg, var(--bg-1) 0%, var(--bg-2) 50%, #fff0f3 100%);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Floating Rose Petals */
+    #petals {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .petal {
+      position: absolute;
+      top: -40px;
+      font-size: 18px;
+      opacity: 0.7;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-40px) rotate(0deg) translateX(0); opacity: 0.85; }
+      100% { transform: translateY(110vh) rotate(360deg) translateX(60px); opacity: 0; }
+    }
+
+    section {
+      position: relative;
+      z-index: 2;
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 72px 20px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      text-align: center;
+      color: var(--accent-dark);
+      margin-bottom: 10px;
+    }
+    .section-sub {
+      text-align: center;
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 42px;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding-top: 40px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid #f5c2d1;
+      color: var(--accent);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      letter-spacing: 0.6px;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 20px rgba(214, 51, 108, 0.08);
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.6rem, 6vw, 4.4rem);
+      line-height: 1.15;
+      color: var(--accent-dark);
+      margin-bottom: 18px;
+    }
+    .hero h1 span {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .hero p {
+      max-width: 580px;
+      font-size: 1.08rem;
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 32px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 14px 30px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 10px 25px rgba(214, 51, 108, 0.28);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .btn:hover {
+      background: var(--accent-dark);
+      transform: translateY(-2px);
+    }
+
+    /* Wax-Sealed Letter */
+    .envelope-wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .letter-card {
+      background: #fffdf9;
+      border: 1px solid #f0d9c8;
+      border-radius: 20px;
+      padding: 40px 34px;
+      box-shadow: 0 20px 50px rgba(166, 30, 77, 0.1);
+      position: relative;
+      transition: all 0.5s ease;
+    }
+    .seal-btn {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      border: 3px solid #f7d6e0;
+      background: radial-gradient(circle at 30% 30%, #e64980, #9c1444);
+      color: #fff;
+      font-family: 'Playfair Display', serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(166, 30, 77, 0.35);
+      transition: transform 0.25s ease;
+      margin: 18px auto 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .seal-btn:hover { transform: scale(1.08); }
+    .letter-body {
+      display: none;
+      text-align: left;
+      line-height: 1.9;
+      font-size: 1.03rem;
+      color: var(--text);
+      margin-top: 12px;
+      animation: fadeIn 0.8s ease;
+    }
+    .letter-body.open { display: block; }
+    .letter-body p { margin-bottom: 16px; }
+    .signature {
+      font-family: 'Caveat', cursive;
+      font-size: 2rem;
+      color: var(--accent-dark);
+      margin-top: 10px;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Polaroid Gallery */
+    .polaroid-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 28px;
+      padding: 10px;
+    }
+    .polaroid {
+      background: #fff;
+      padding: 12px 12px 20px;
+      border-radius: 6px;
+      box-shadow: 0 14px 32px rgba(59, 36, 44, 0.12);
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .polaroid:nth-child(odd) { transform: rotate(-2deg); }
+    .polaroid:nth-child(even) { transform: rotate(2deg); }
+    .polaroid:hover {
+      transform: rotate(0deg) scale(1.04);
+      box-shadow: 0 20px 40px rgba(214, 51, 108, 0.2);
+      z-index: 5;
+    }
+    .polaroid img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 4px;
+      display: block;
+      background: #fde8ef;
+    }
+    .polaroid-cap {
+      font-family: 'Caveat', cursive;
+      font-size: 1.35rem;
+      text-align: center;
+      margin-top: 12px;
+      color: var(--text);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 10, 16, 0.88);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      flex-direction: column;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 78vh;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+    .lightbox-cap {
+      font-family: 'Caveat', cursive;
+      font-size: 1.8rem;
+      color: #fff;
+      margin-top: 14px;
+      text-align: center;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 26px;
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 2.2rem;
+      cursor: pointer;
+    }
+
+    /* Flip Cards */
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 22px;
+    }
+    .flip-card {
+      height: 190px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+    .flip-front, .flip-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      text-align: center;
+      box-shadow: 0 12px 28px rgba(166, 30, 77, 0.1);
+    }
+    .flip-front {
+      background: linear-gradient(135deg, #ffffff, #ffe8f0);
+      border: 1px solid #f6c7d7;
+      color: var(--accent-dark);
+      font-weight: 600;
+    }
+    .flip-back {
+      background: var(--accent);
+      color: #fff;
+      transform: rotateY(180deg);
+      font-size: 0.96rem;
+      line-height: 1.55;
+    }
+
+    /* Coupons */
+    .coupon-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .coupon {
+      background: #fff;
+      border: 2px dashed #e599b2;
+      border-radius: 16px;
+      padding: 24px 20px;
+      text-align: center;
+      transition: transform 0.2s ease, opacity 0.3s ease;
+    }
+    .coupon h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--accent-dark);
+      margin-bottom: 8px;
+      font-size: 1.25rem;
+    }
+    .coupon p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .coupon button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.88rem;
+      transition: background 0.2s;
+    }
+    .coupon.redeemed {
+      opacity: 0.72;
+      border-style: solid;
+      background: #fff5f8;
+    }
+    .coupon.redeemed button {
+      background: #2f9e44;
+      cursor: default;
+    }
+
+    /* Forgiveness Finale */
+    .finale {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: 26px;
+      padding: 56px 24px;
+      box-shadow: 0 20px 50px rgba(214, 51, 108, 0.12);
+      margin-bottom: 60px;
+    }
+    .finale-actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 26px;
+      min-height: 70px;
+      position: relative;
+    }
+    #noBtn {
+      background: #f1f3f5;
+      color: #495057;
+      box-shadow: none;
+    }
+    #forgivenMsg {
+      display: none;
+      margin-top: 26px;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--accent-dark);
+      animation: fadeIn 0.6s ease;
+    }
+
+    /* Confetti Canvas */
+    #confetti {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 200;
+    }
+
+    footer {
+      text-align: center;
+      padding: 26px 20px 44px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div id="petals"></div>
+  <canvas id="confetti"></canvas>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="badge">A tiny corner of the internet, just for you</div>
+    <h1>I'm Really Sorry, <span>My Love</span></h1>
+    <p>
+      I hate knowing I'm the reason your smile disappeared. I made this little page to remind you how deeply I love you, how much our memories mean to me, and how hard I'll try to be better for you.
+    </p>
+    <a href="#letter" class="btn">Read My Letter ↓</a>
+  </section>
+
+  <!-- Wax-Sealed Letter -->
+  <section id="letter">
+    <h2 class="section-title">A Letter From My Heart</h2>
+    <p class="section-sub">Tap the wax seal below to open it</p>
+    <div class="envelope-wrap">
+      <div class="letter-card">
+        <div id="sealPrompt">
+          <p style="color: var(--muted); margin-bottom: 10px;">Sealed with all my love &amp; a thousand apologies</p>
+          <button class="seal-btn" onclick="openLetter()">Open<br />Me</button>
+        </div>
+        <div id="letterBody" class="letter-body">
+          <p>My love,</p>
+          <p>
+            I'm truly sorry. When you're upset, everything feels a little heavier, and I hate that I caused it. You deserve patience, kindness, and to always feel heard and cherished.
+          </p>
+          <p>
+            Looking through our photos made me smile so much—every silly selfie, every festival night, every quiet moment with you is my favorite part of life. I never want to take a single second of us for granted.
+          </p>
+          <p>
+            Please take all the time you need. Whenever you're ready, I'm right here with the biggest hug, your favorite food, and all the love I have.
+          </p>
+          <div class="signature">Always yours ❤️</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Polaroid Gallery (8 Original JPEG Filenames) -->
+  <section id="memories">
+    <h2 class="section-title">My Favorite Memories With You</h2>
+    <p class="section-sub">Tap any photo to view it up close</p>
+    <div class="polaroid-grid">
+      <div class="polaroid" onclick="openLightbox('photos/IMG_6215.jpeg', 'My favorite heart-shaped smile 💕')">
+        <img src="photos/IMG_6215.jpeg" alt="IMG_6215" />
+        <div class="polaroid-cap">My favorite heart-shaped smile 💕</div>
+      </div>
+      <div class="polaroid" onclick="openLightbox('photos/IMG_6213.jpeg', 'Cute &amp; goofy together always ✌️')">
+        <img src="photos/IMG_6213.jpeg" alt="IMG_6213" />
+        <div class="polaroid-cap">Cute &amp; goofy together always ✌️</div>
+      </div>
+      <div class="polaroid" onclick="openLightbox('photos/IMG_6212.jpeg', 'The smile that fixes my worst days ✨')">
+        <img src="photos/IMG_6212.jpeg" alt="IMG_6212" />
+        <div class="polaroid-cap">The smile that fixes my worst days ✨</div>
+      </div>
+      <div class="polaroid" onclick="openLightbox('photos/48f0f6c0-0c6d-4c29-9312-b77794886bfc.jpeg', 'Looking dressed up &amp; unstoppable ❤️')">
+        <img src="photos/48f0f6c0-0c6d-4c29-9312-b77794886bfc.jpeg" alt="48f0f6c0-0c6d-4c29-9312-b77794886bfc" />
+        <div class="polaroid-cap">Looking dressed up &amp; unstoppable ❤️</div>
+      </div>
+      <div class="polaroid" onclick="openLightbox('photos/IMG_5811.jpeg', 'My favorite late-night glow 🌙')">
+        <img src="photos/IMG_5811.jpeg" alt="IMG_5811" />
+        <div class="polaroid-cap">My favorite late-night glow 🌙</div>
+      </div>
+      <div class="polaroid" onclick="openLightbox('photos/IMG_5810.jpeg', 'Still obsessed with you 😘')">
+        <img src="photos/IMG_5810.jpeg" alt="IMG_5810" />
+        <div class="polaroid-cap">Still obsessed with you 😘</div>
+      </div>
+      <div class="polaroid" onclick="openLightbox('photos/IMG_5802.jpeg', 'Sunny adventures &amp; best vibes ☀️')">
+        <img src="photos/IMG_5802.jpeg" alt="IMG_5802" />
+        <div class="polaroid-cap">Sunny adventures &amp; best vibes ☀️</div>
+      </div>
+      <div class="polaroid" onclick="openLightbox('photos/IMG_5504.jpeg', 'Home is wherever you are 🏡')">
+        <img src="photos/IMG_5504.jpeg" alt="IMG_5504" />
+        <div class="polaroid-cap">Home is wherever you are 🏡</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Flip Cards -->
+  <section id="reasons">
+    <h2 class="section-title">Why I'm So Lucky To Have You</h2>
+    <p class="section-sub">Tap each card to flip it</p>
+    <div class="flip-grid">
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front">01. Your Smile</div>
+          <div class="flip-back">One smile from you instantly turns my whole day around. I miss it so much right now.</div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front">02. Our Laughs</div>
+          <div class="flip-back">Even doing nothing with you feels like the best memory in the world.</div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front">03. Your Kind Heart</div>
+          <div class="flip-back">You care so deeply and love so warmly. I promise to protect and appreciate that always.</div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front">04. You + Me</div>
+          <div class="flip-back">Out of everyone in the world, I'd choose you every single time—without hesitation.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Coupons -->
+  <section id="coupons">
+    <h2 class="section-title">Peace-Offering Coupons</h2>
+    <p class="section-sub">Redeemable anytime, no expiration date</p>
+    <div class="coupon-grid">
+      <div class="coupon">
+        <h3>Favorite Dinner Date</h3>
+        <p>Your pick of restaurant or takeout, completely on me.</p>
+        <button onclick="redeem(this)">Redeem Coupon</button>
+      </div>
+      <div class="coupon">
+        <h3>Long Tight Hug</h3>
+        <p>A zero-phone, extra-long apology hug whenever you want it.</p>
+        <button onclick="redeem(this)">Redeem Coupon</button>
+      </div>
+      <div class="coupon">
+        <h3>Movie Night Control</h3>
+        <p>You pick the movie, the snacks, and I won't complain once.</p>
+        <button onclick="redeem(this)">Redeem Coupon</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Finale -->
+  <section id="forgive">
+    <div class="finale">
+      <h2 class="section-title">So... Are We Okay?</h2>
+      <p class="section-sub" style="margin-bottom: 10px;">I promise I'll make it up to you and never stop loving you.</p>
+      <div class="finale-actions">
+        <button class="btn" onclick="forgiven()">Yes, I Forgive You ❤️</button>
+        <button class="btn" id="noBtn" onmouseover="moveNo()" onclick="moveNo()">Still Mad 😤</button>
+      </div>
+      <div id="forgivenMsg">
+        Yay!! Thank you for giving me another chance. I love you more than words can say! 💖
+      </div>
+    </div>
+  </section>
+
+  <footer>Made with all my heart, just for you ❤️</footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
+    <button class="lightbox-close" onclick="closeLightbox(event)">&times;</button>
+    <img id="lightboxImg" src="" alt="Full view" />
+    <div id="lightboxCap" class="lightbox-cap"></div>
+  </div>
+
+  <script>
+    // Floating petals
+    const petalsEl = document.getElementById('petals');
+    const symbols = ['🌸', '🌹', '💗', '🌷'];
+    for (let i = 0; i < 22; i++) {
+      const p = document.createElement('div');
+      p.className = 'petal';
+      p.textContent = symbols[i % symbols.length];
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.animationDuration = (7 + Math.random() * 8) + 's';
+      p.style.animationDelay = (-Math.random() * 10) + 's';
+      p.style.fontSize = (14 + Math.random() * 12) + 'px';
+      petalsEl.appendChild(p);
+    }
+
+    // Open wax-sealed letter
+    function openLetter() {
+      document.getElementById('sealPrompt').style.display = 'none';
+      document.getElementById('letterBody').classList.add('open');
+    }
+
+    // Lightbox
+    function openLightbox(src, cap) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxCap').textContent = cap;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox(e) {
+      if (e.target.id === 'lightbox' || e.target.classList.contains('lightbox-close')) {
+        document.getElementById('lightbox').classList.remove('open');
+      }
+    }
+
+    // Redeem coupon
+    function redeem(btn) {
+      const card = btn.closest('.coupon');
+      if (card.classList.contains('redeemed')) return;
+      card.classList.add('redeemed');
+      btn.textContent = 'Redeemed ✓';
+    }
+
+    // Playful "Still Mad" button
+    function moveNo() {
+      const btn = document.getElementById('noBtn');
+      const x = Math.random() * 180 - 90;
+      const y = Math.random() * 70 - 35;
+      btn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    // Forgiven + Confetti
+    function forgiven() {
+      document.getElementById('forgivenMsg').style.display = 'block';
+      document.getElementById('noBtn').style.display = 'none';
+      launchConfetti();
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const pieces = Array.from({ length: 120 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 200,
+        r: 4 + Math.random() * 5,
+        c: ['#d6336c', '#ff8787', '#ffd43b', '#f783ac', '#ffffff'][Math.floor(Math.random() * 5)],
+        vy: 3 + Math.random() * 4,
+        vx: -2 + Math.random() * 4
+      }));
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          ctx.fillStyle = p.c;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+          p.y += p.vy;
+          p.x += p.vx;
+        });
+        if (++frames < 220) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
+    }
+  </script>
+</body>
+</html>
